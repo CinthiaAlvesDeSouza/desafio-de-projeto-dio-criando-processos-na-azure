@@ -24,21 +24,13 @@ A solução demonstra conceitos fundamentais de integração de dados, redundân
 
 ## 🏗️ Arquitetura da Solução
 
-```text
-SQL Server On-Premises
-          │
-          ▼
-Self-hosted Integration Runtime
-          │
-          ▼
-Azure Data Factory
-          │
-          ▼
-Azure Data Lake Storage Gen2
-          │
-          ▼
-Arquivos TXT
-(Camada Raw / Bronze)
+```mermaid
+flowchart TD
+    A[SQL Server On-Premises] --> B[Self-hosted Integration Runtime]
+    B --> C[Azure Data Factory]
+    C --> D[Azure Data Lake Storage Gen2]
+    D --> E[Arquivos TXT]
+    E --> F[Camada Raw / Bronze]
 ```
 
 ---
@@ -52,6 +44,23 @@ Arquivos TXT
 - SQL Server
 - Self-hosted Integration Runtime
 - GitHub
+
+---
+
+## ✨ Features
+
+- 🔗 Integração entre ambiente SQL Server On-Premises e Microsoft Azure.
+- ☁️ Configuração do Azure Data Factory para orquestração dos processos.
+- 🔄 Utilização do Self-hosted Integration Runtime para comunicação híbrida.
+- 📡 Criação de Linked Services para conexão entre origem e destino.
+- 📂 Configuração de Datasets para representação das fontes de dados.
+- 🚀 Desenvolvimento de Pipelines para movimentação automatizada de dados.
+- 📄 Exportação de registros para arquivos `.txt`.
+- 🗄️ Armazenamento dos dados no Azure Data Lake Storage Gen2.
+- 🥉 Organização dos arquivos na camada Raw/Bronze.
+- ✅ Validação e monitoramento das execuções dos pipelines.
+- 🔒 Aplicação de boas práticas de integração e redundância de dados.
+- 📈 Análise de desempenho durante a execução dos processos.
 
 ---
 
@@ -83,7 +92,7 @@ Construção de um pipeline utilizando a atividade Copy Data para transferir dad
 
 ### 6. Conversão dos Dados
 
-Exportação dos dados para arquivos no formato `.txt`.
+Exportação dos dados para arquivos `.txt`.
 
 ### 7. Organização em Camadas
 
@@ -102,53 +111,95 @@ Testes realizados para verificar:
 
 ---
 
-## 📸 Evidências
+## 📊 Diagramas da Solução
 
-### Ambiente Azure Configurado
+### 🔗 Serviços Vinculados (Linked Services)
 
-![Ambiente Azure Configurado](images/infraestrutura.png)
+```mermaid
+flowchart LR
+    A[SQL Server On-Premises]
+    B[Azure Data Factory]
+    C[Azure Data Lake Storage]
 
-*Configuração inicial dos recurso* necessários para a integração e*movimentação dos dados.*
+    A --> B
+    B --> C
+```
 
----
-
-### Serviços Vinculados (Linked Services)
-
-![Linked Services](images/linked-services.png)
-
-*Configuração das conexões entre o SQL Server, Azure Data Lake e Azure Data Factory.*
-
----
-
-### Datasets Criados
-
-![Datasets](images/datasets.png)
-
-*Datasets de origem e destino utilizados no processo de transferência de dados.*
+*Representação dos serviços conectados através dos Linked Services do Azure Data Factory.*
 
 ---
 
-### Pipeline Desenvolvido
+### 📂 Datasets Criados
 
-![Pipeline](images/pipeline.png)
+```mermaid
+flowchart LR
+    A[Dataset Origem<br/>SQL Server]
+    B[Copy Activity]
+    C[Dataset Destino<br/>Azure Data Lake]
 
-*Pipeline criado no Azure Data Factory para realizar a cópia dos dados.*
+    A --> B --> C
+```
+
+*Fluxo dos datasets utilizados no processo de movimentação dos dados.*
 
 ---
 
-### Execução com Sucesso
+### 🚀 Pipeline Desenvolvido
 
-![Execução do Pipeline](images/execution-success.png)
+```mermaid
+flowchart LR
+    A[Source Dataset]
+    B[Copy Data Activity]
+    C[TXT File]
+    D[Camada Raw / Bronze]
 
-*Monitoramento da execução demonstrando a conclusão bem-sucedida do pipeline.*
+    A --> B --> C --> D
+```
+
+*Pipeline responsável pela extração, transformação e armazenamento dos dados.*
 
 ---
 
-### Arquivos Gerados no Data Lake
+### ✅ Fluxo de Execução do Pipeline
 
-![Data Lake](images/data-lake.png)
+```mermaid
+sequenceDiagram
+    participant SQL as SQL Server
+    participant IR as Integration Runtime
+    participant ADF as Azure Data Factory
+    participant ADLS as Azure Data Lake
 
-*Arquivos TXT armazenados na camada Raw/Bronze do Azure Data Lake Storage Gen2.*
+    SQL->>IR: Consulta dados
+    IR->>ADF: Envia registros
+    ADF->>ADLS: Grava arquivo TXT
+    ADLS-->>ADF: Confirma gravação
+    ADF-->>IR: Pipeline concluído
+```
+
+*Sequência de execução durante a transferência dos dados para o Azure Data Lake.*
+
+---
+
+### 🗄️ Estrutura do Data Lake
+
+```mermaid
+flowchart TD
+    A[Azure Data Lake Storage]
+
+    A --> B[raw]
+    B --> C[clientes.txt]
+    B --> D[vendas.txt]
+    B --> E[produtos.txt]
+
+    A --> F[bronze]
+    F --> G[clientes.txt]
+    F --> H[vendas.txt]
+    F --> I[produtos.txt]
+```
+
+*Exemplo de organização dos arquivos em camadas dentro do Azure Data Lake Storage Gen2.*
+
+---
 
 ## 💡 Insights Obtidos
 
@@ -185,14 +236,17 @@ Também foi possível observar a importância da utilização do Self-hosted Int
 
 ## ✅ Conclusão
 
-Este desafio proporcionou uma experiência prática na construção de soluções de integração de dados utilizando os serviços da Microsoft Azure. 
-Através do Azure Data Factory foi possível configurar conexões, pipelines e mecanismos necessários para mover dados de um ambiente local para o Azure Data Lake de forma organizada e eficiente.
+Este desafio proporcionou uma experiência prática na construção de soluções de integração de dados utilizando os serviços da Microsoft Azure.
+
+Através do Azure Data Factory foi possível configurar conexões, pipelines e mecanismos necessários para mover dados de um ambiente local para o Azure Data Lake de forma organizada, segura e eficiente.
+
+Além dos aspectos técnicos, o projeto reforçou a importância da automação, da organização dos dados em camadas e da utilização de arquiteturas híbridas para suportar cenários corporativos modernos.
 
 ---
 
 ## 👨‍💻 Autor
 
-Desenvolvido por **[CINTHIA ALVES DE SOUZA]** como parte dos desafios da DIO.
+Desenvolvido por **Cinthia Alves de Souza** como parte dos desafios da DIO.
 
 ### 🔗 Conecte-se comigo
 
