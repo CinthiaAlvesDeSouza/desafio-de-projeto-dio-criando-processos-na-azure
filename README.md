@@ -124,9 +124,9 @@ Testes realizados para verificar:
 
 ```mermaid
 flowchart LR
-    A[SQL Server On-Premises]
-    B[Azure Data Factory]
-    C[Azure Data Lake Storage]
+    A[SQL Server<br/>On-Premises]
+    B[Azure<br/>Data Factory]
+    C[Azure Data Lake<br/>Storage Gen2]
 
     A --> B
     B --> C
@@ -141,7 +141,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     A[Dataset Origem<br/>SQL Server]
-    B[Copy Activity]
+    B[Copy<br/>Activity]
     C[Dataset Destino<br/>Azure Data Lake]
 
     A --> B --> C
@@ -155,10 +155,10 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A[Source Dataset]
-    B[Copy Data Activity]
-    C[TXT File]
-    D[Camada Raw / Bronze]
+    A[Source<br/>Dataset]
+    B[Copy Data<br/>Activity]
+    C[Arquivo<br/>TXT]
+    D[Camada<br/>Raw / Bronze]
 
     A --> B --> C --> D
 ```
@@ -191,9 +191,9 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-    A[Azure Data Lake Storage]
+    A[Azure Data Lake<br/>Storage Gen2]
 
-    A --> B[raw]
+    A --> B[Raw]
     B --> C[clientes.txt]
     B --> D[vendas.txt]
     B --> E[produtos.txt]
