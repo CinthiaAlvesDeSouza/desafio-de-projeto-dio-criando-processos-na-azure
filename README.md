@@ -27,7 +27,7 @@ A solução demonstra conceitos fundamentais de integração de dados, redundân
 ```mermaid
 flowchart TD
     A[SQL Server<br/>On-Premises]
-    B[Self-hosted<br/>Integration Runtime<br/>]
+    B[Self-hosted<br/>Integration<br/>Runtime]
     C[Azure<br/>Data Factory]
     D[Azure Data Lake<br/>Storage Gen2]
     E[Arquivos TXT]
